@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud operation in Film List</title>
+    <!--Bootstrap-->
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <!--Bootstrap Icons-->
+    <link rel="stylesheet" href="./node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <!--Foglio style personale-->
+    <link rel="stylesheet" href="style.css">
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Honk&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!--CONTAINER PRINCIPALE con largezza 990px-->
+    <div class="container" style="max-width: 900px;">
+
+        <!--Importo con la classe bi bi-film l icon film da bootstrap icons-->
+        <h1><i class="bi bi-film"></i>Film List</h1>
+
+
+        <!--Form creato con classi bootstrap-->
+        <div class="form-card">
+
+            <!--Row è la riga-->
+            <div class="row">
+
+                <!--Col è colonna-->
+                <div class="col-md-6">
+                    <label for="new-film" class="form-label  fw-bold">Titolo</label>
+                    <input id="new-film" type="text" class="form-control" placeholder="Es.Indiana Jones">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="new-director" class="form-label  fw-bold">Regista</label>
+                    <input id="new-director" type="text" class="form-control" placeholder="Es.Chistoper Nolan">
+                </div>
+
+                <div class="col-md-4 mt-4">
+                    <label for="new-rating" class="form-label  fw-bold">Voto</label>
+                    <input id="new-rating" type="number" min="1" max="10" class="form-control" placeholder="Es.(1-10)">
+                </div>
+
+                <div class="col-md-4 mt-4">
+                    <label for="new-date" class="form-label  fw-bold">Data di Uscita</label>
+                    <input id="new-date" type="date" class="form-control">
+                </div>
+
+                <div class="col-md-4 mt-4">
+                    <label for="new-time" class="form-label fw-bold">Orario</label>
+                    <input id="new-time" type="time" class="form-control">
+                </div>
+
+                <div class="col-md-12 mt-4">
+                    <label for="new-comment" class="form-label fw-bold">Scrivi qui un commento del film : </label>
+                    <textarea id="new-comment"  rows="5" cols="33" class="form-control"></textarea>
+                </div>
+
+
+                <!--Bottone Submit del form-->
+                <div class="col-12 text-end mt-3">
+                    <button id="add-film" class="btn btn-warning px-4">
+                    <i class="bi bi-plus-circle"></i> Aggiungi Film</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!--Input di ricerca film-->
+        <div class="input-group mb-3">
+            <span class="input-group-text bg-warning border-warning text-dark fw-semibold">
+                <i class="bi bi-search"></i>
+                Cerca</span>
+            <input type="text" class="form-control border-warning" placeholder="Cerca per titolo" id="searchFilm">
+        </div>
+
+         <!--Input di ricerca film-->
+        <div class="input-group">
+            <span class="input-group-text bg-warning border-warning text-dark fw-semibold">
+                <i class="bi bi-search"></i>
+                Cerca</span>
+            <input type="text" class="form-control border-warning" placeholder="Cerca per regista" id="searchRegista">
+        </div>
+
+
+        <!--Chart di test, dobiamo installarla con la libreria NPM-->
+        <div>
+            <canvas height="240" class="mt-4 mb-4 w-100" id="myChart"></canvas>
+        </div>
+
+        <!--Aggiunta classe paddind0 e margin0 per adattare l ul al container in larghezza-->
+        <ul class="p-0 m-0" id="film-list"></ul>
+
+            
+
+    </div>
+
+
+
+
+    <!-----------------------------------------------------------SECTION MODAL---------------------------------------------->
+
+    <!--EDIT MODAL-->
+    <div id="editModal" class="modal fade" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border border-warning rounded-4 shadow-lg">
+            
+                <div class="modal-header border-warning flex-column align-items-center pb-0">
+                    <h5 id="editModalLabel" class="modal-title text-warning text-center">
+                        <i class="bi bi-pencil-square"></i> Modifica Film
+                    </h5>
+                </div>
+
+                <div class="modal-body mt-3">
+                    <form id="editForm" class="text-start">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Titolo</label>
+                            <input id="editTitle" class="form-control bg-dark text-light border-warning" type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Regista</label>
+                            <input id="editRegista" class="form-control bg-dark text-light border-warning" type="text" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Voto</label>
+                            <input id="editVoto" class="form-control bg-dark text-light border-warning" type="number" min="1" max="10">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Data</label>
+                            <input id="editDate" class="form-control bg-dark text-light border-warning" type="date">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Orario</label>
+                            <input id="editTime" class="form-control bg-dark text-light border-warning" type="time">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Commento</label>
+                            <textarea id="editComment" class="form-control bg-dark text-light border-warning"></textarea>
+                        </div>
+                        <button class="btn btn-warning w-100 fw-semibold mt-3">💾 Salva Modifiche</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--DELETE MODAL-->
+
+    <div id="deleteModal" class="modal fade" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border border-danger rounded-4 shadow-lg">
+            
+                <div class="modal-header border-danger flex-column align-items-center pb-0">
+                    <h5 id="deleteModalLabel" class="modal-title text-danger text-center">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Conferma Eliminazione
+                    </h5>
+                </div>
+
+                <div class="modal-body text-center mt-3">
+                    <p>Vuoi davvero eliminare <strong id="deleteFilmTitle" class="text-warning"></strong>?</p>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-center border-0">
+                    <button class="btn btn-outline-light px-4 fw-semibold" data-bs-dismiss="modal">Annulla</button>
+                    <button id="confirmDeleteBtn" class="btn btn-danger px-4 fw-semibold">
+                        <i class="bi bi-trash"></i> Elimina
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-----------------------------------------------------------SECTION OFFCANVAS---------------------------------------------->
+    <div class="offcanvas d-md-flex offcanvas-end bg-dark text-light border-start border-warning" tabindex="-1" id="commentOffcanvas" aria-labelledby="commentOffcanvasLabel">
+        <div class="offcanvas-header border-bottom border-warning">
+            <h5 class="offcanvas-title text-warning" id="commentOffcanvasLabel">
+                <i class="bi bi-chat-text-fill"></i> Commento del film
+            </h5>
+            <button type="button" class="btn-close text-reset bg-light" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <p id="offcanvasCommentText" class="fs-5 fw-bold text-light mt-2"></p>
+        </div>
+    </div>
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!--CDN temporanea di test, successivamente libreria locale con npm-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
+    <script src="main.js"></script>
+
+</body>
+</html>

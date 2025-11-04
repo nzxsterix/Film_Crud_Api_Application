@@ -1,0 +1,88 @@
+{
+  "films": [
+    {
+      "id": "179b",
+      "title": "TEST",
+      "regista": "TEST",
+      "voto": "10",
+      "date": "2022-11-01",
+      "time": "20:00",
+      "comment": "Lorem ip commento yay"
+    },
+    {
+      "id": "d747",
+      "title": "Inception",
+      "regista": "Christopher Nolan",
+      "voto": "9",
+      "date": "2010-07-16",
+      "time": "21:30",
+      "comment": ""
+    },
+    {
+      "id": "a3f2",
+      "title": "The Grand Budapest Hotel",
+      "regista": "Wes Anderson",
+      "voto": "8",
+      "date": "2014-03-28",
+      "time": "20:45"
+    },
+    {
+      "id": "b5e9",
+      "title": "Pulp Fiction",
+      "regista": "Quentin Tarantino",
+      "voto": "10",
+      "date": "1994-10-14",
+      "time": "22:00"
+    },
+    {
+      "id": "c92d",
+      "title": "Interstellar",
+      "regista": "Christopher Nolan",
+      "voto": "9",
+      "date": "2014-11-07",
+      "time": "21:00",
+      "comment": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+    },
+    {
+      "id": "e76f",
+      "title": "La La Land",
+      "regista": "Damien Chazelle",
+      "voto": "8",
+      "date": "2016-12-09",
+      "time": "19:30"
+    },
+    {
+      "id": "g84b",
+      "title": "Joker",
+      "regista": "Todd Phillips",
+      "voto": "8",
+      "date": "2019-10-04",
+      "time": "22:30"
+    },
+    {
+      "id": "h63d",
+      "title": "Fight Club",
+      "regista": "David Fincher",
+      "voto": "9",
+      "date": "1999-10-15",
+      "time": "23:00"
+    },
+    {
+      "id": "j55c",
+      "title": "The Social Network",
+      "regista": "David Fincher",
+      "voto": "7",
+      "date": "2010-10-01",
+      "time": "18:45"
+    },
+    {
+      "id": "8640",
+      "title": "COMMENTO",
+      "regista": "COMMENTO",
+      "voto": "6",
+      "date": "2025-10-08",
+      "time": "15:32",
+      "comment": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea eos, est expedita dolorem impedit voluptates rem sit facilis! In, vitae quidem harum illum repellat unde sint ipsum provident quas dicta!"
+    }
+  ]
+}
